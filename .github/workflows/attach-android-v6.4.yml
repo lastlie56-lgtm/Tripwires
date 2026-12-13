@@ -1,0 +1,42 @@
+name: Attach official Android v6.4 APK
+
+on:
+  push:
+    branches:
+      - arena/2ff083c6-tripwires
+
+permissions:
+  contents: write
+
+jobs:
+  attach-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check whether the release asset is already attached
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v6.4 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq 'GHOSTLINE-v6.4.apk'; then
+            echo 'present=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'present=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Set up Python
+        if: steps.existing.outputs.present != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Download official APK from Drive
+        if: steps.existing.outputs.present != 'true'
+        run: |
+          python -m pip install --disable-pip-version-check gdown
+          gdown 'https://drive.google.com/uc?id=1C7y7IKRvDJdhD4Pe_dw11VWXfVMNO8fv' -O GHOSTLINE-v6.4.apk
+      - name: Verify release APK
+        if: steps.existing.outputs.present != 'true'
+        run: echo 'ff27e20229ca63ef24001f6c31f10f1b3149506d7adc05f0b514d63d5e4aa269  GHOSTLINE-v6.4.apk' | sha256sum --check --strict
+      - name: Attach to GitHub Release
+        if: steps.existing.outputs.present != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v6.4 GHOSTLINE-v6.4.apk --repo "$GITHUB_REPOSITORY"
