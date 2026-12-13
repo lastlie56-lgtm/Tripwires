@@ -1,0 +1,229 @@
+<!-- Copyright © 2026 GHOSTLINE. All rights reserved.
+     Part of GHOSTLINE. Do not copy or redistribute. See legal/copyright.html. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- v6.1 security: no inline scripts, no external origins, no eval.
+     If you add a <script> tag, keep it as a src= reference or this breaks.
+     'unsafe-inline' is required for style only because css/*.css is small and
+     there are no inline <style> blocks to nonce. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'">
+<title>GHOSTLINE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#030906">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GHOSTLINE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v3.css">
+<link rel="stylesheet" href="css/v4.css">
+</head>
+<body>
+<a href="#cmd" class="skip-link">Skip to terminal input</a>
+<div id="app">
+  <div id="glitch-layer" aria-hidden="true"></div>
+  <div id="event-banner" aria-live="polite"></div>
+  <div id="bezel">
+    <div id="crt">
+
+      <!-- ============ STATUS ============ -->
+      <header id="statusbar">
+        <div class="sb-left">
+          <span id="sb-brand">GHOSTLINE</span>
+          <span id="sb-tag">deck os</span>
+          <span id="sb-version" title="build">v4.3</span>
+          <span id="sb-node" class="sb-node">127.0.0.1 · deck</span>
+        </div>
+        <div class="sb-right">
+          <span id="sb-trace-wrap"><span id="sb-trace-label">TRACE</span>
+            <span id="sb-trace-bar"><i id="sb-trace-fill"></i></span>
+            <span id="sb-trace-num">0%</span></span>
+          <span id="sb-heat-wrap"><span id="sb-heat-label">HEAT</span>
+            <span id="sb-heat-bar"><i id="sb-heat-fill"></i></span></span>
+          <span id="sb-credits">¤ 300</span>
+          <button id="sb-mute" class="on" aria-label="sound">♪</button>
+        </div>
+      </header>
+
+      <!-- ============ v4 HUD ============ -->
+      <div id="v4-hud" aria-live="off">
+        <span class="hud-lvl">LV <b id="hud-level">1</b></span>
+        <span class="hud-xpwrap"><i id="hud-xp"></i></span>
+        <span class="hud-need" id="hud-hunger-wrap" title="hunger">◐<i><b id="hud-hunger"></b></i></span>
+        <span class="hud-need" id="hud-thirst-wrap" title="thirst">◇<i><b id="hud-thirst"></b></i></span>
+        <span class="hud-need" id="hud-energy-wrap" title="energy">⚡<i><b id="hud-energy"></b></i></span>
+        <span class="hud-stars" id="hud-wanted">☆☆☆☆☆</span>
+        <span class="hud-day" id="hud-day">D1</span>
+        <span class="hud-bank" id="hud-bank"></span>
+      </div>
+
+      <!-- ============ MAIN ============ -->
+      <main id="screen">
+        <div id="term-scroll"><div id="term-out"></div></div>
+        <aside id="ops-panel" aria-label="operations panel">
+          <div class="ops-h"><span>MESH</span><span id="ops-state">LIVE</span></div>
+          <div class="ops-map"><canvas id="ops-canvas"></canvas></div>
+          <div class="ops-h"><span>TRACE FACE</span><span>LOOM</span></div>
+          <div class="ops-face"><canvas id="ops-face-canvas"></canvas></div>
+          <div class="ops-h"><span>FEED</span></div>
+          <div class="ops-feed" id="ops-feed"></div>
+        </aside>
+        <div id="chips"></div>
+        <div id="inputrow">
+          <span id="prompt-glyph">›</span>
+          <input id="cmd" type="text" autocomplete="off" autocorrect="off"
+            autocapitalize="none" spellcheck="false" enterkeyhint="send"
+            placeholder="type a command…" aria-label="command">
+          <button id="send" aria-label="send">↵</button>
+        </div>
+      </main>
+
+      <!-- ============ TAB BAR ============ -->
+      <nav id="tabbar" aria-label="main navigation"></nav>
+    </div>
+  </div>
+
+  <!-- ============ SHEET (MAP / COM / JOBS / BOARD / TOOLS / MANUAL) ============ -->
+  <div id="sheet" class="hidden">
+    <div id="sheet-card">
+      <div id="sheet-head">
+        <span id="sheet-title">MAP</span>
+        <button id="sheet-close" aria-label="close">✕</button>
+      </div>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ STRIKE ============ -->
+  <div id="strike" class="hidden">
+    <div class="strike-box">
+      <div class="strike-label" id="strike-label">CRACKING SSH :22</div>
+      <div class="strike-track" id="strike-track">
+        <div class="strike-zone" id="strike-zone"></div>
+        <div class="strike-marker" id="strike-marker"></div>
+      </div>
+      <div class="strike-hits" id="strike-hits">● ○ ○</div>
+      <div class="strike-hint" id="strike-hint">tap when the pulse is inside the window</div>
+      <button id="strike-abort">ABORT</button>
+    </div>
+  </div>
+
+  <!-- ============ AGE / CONSENT GATE ============ -->
+  <div id="gate" class="hidden" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div id="gate-card">
+      <div id="gate-head">
+        <span id="gate-title">WELCOME TO GHOSTLINE</span>
+        <span id="gate-ver">v2.2 · age check · consent</span>
+      </div>
+      <div id="gate-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ MODE SELECT ============ -->
+  <div id="modes" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modes-title">
+    <div id="modes-card">
+      <div id="gate-head">
+        <span id="modes-title">CHOOSE A SHIFT</span>
+        <span id="modes-ver">you can change this later in SYSTEM</span>
+      </div>
+      <div id="modes-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ BOOT ============ -->
+  <div id="boot">
+    <div class="boot-inner">
+      <pre id="boot-log"></pre>
+      <button id="btn-link" class="hidden">ESTABLISH LINK</button>
+      <p class="boot-note">headphones recommended · fully offline</p>
+    </div>
+  </div>
+
+  <div id="scanlines"></div>
+  <div id="vignette"></div>
+  <div id="glow-wash"></div>
+  <div id="toast-wrap"></div>
+  <div id="rotate-hint" aria-hidden="true"><span>⟳</span> rotate to landscape for the full console</div>
+
+  <!-- ============ v3 OVERLAYS ============ -->
+  <div id="raid-overlay" class="hidden" aria-hidden="true"></div>
+  <div id="incoming-call" class="hidden" aria-live="assertive"></div>
+  <div id="twist-overlay" class="hidden" role="dialog" aria-modal="true" aria-label="campaign ending"></div>
+
+  <div id="faction-pick" class="hidden" role="dialog" aria-modal="true" aria-labelledby="fp-title">
+    <h2 id="fp-title">CHOOSE YOUR SIDE</h2>
+    <div class="fp-sub">Both campaigns are the same night from opposite ends. Finish one, and the other reveals why it was never a choice at all.</div>
+    <div class="fp-cards">
+      <button class="faction-card" data-faction="attacker">
+        <span class="fc-glyph">◈</span>
+        <span class="fc-name">ATTACKER</span>
+        <span class="fc-desc">You are the deck. Take the lamp post, expose the quiet district, and keep a crew's corridor dark while they cross. Eight chapters. One crew to save.</span>
+        <span class="fc-feats"><span>8 CHAPTERS</span><span>CAM HIJACK</span><span>PUBLISH</span></span>
+      </button>
+      <button class="faction-card" data-faction="catcher">
+        <span class="fc-glyph">⬢</span>
+        <span class="fc-name">CATCHER</span>
+        <span class="fc-desc">You are the district bureau. Inspect relays, stop intrusions, hold the killswitch, and find out that the bureau is the same machine wearing a badge. Eight chapters. Three waves.</span>
+        <span class="fc-feats"><span>8 CHAPTERS</span><span>WAVES</span><span>HOLD THE LINE</span></span>
+      </button>
+    </div>
+    <div class="fp-hint">you can switch sides after finishing a campaign</div>
+  </div>
+</div>
+
+<script src="js/kb.js"></script>
+<script src="js/street.js"></script>
+<script src="js/streetui.js"></script>
+<script src="js/streetui2.js"></script>
+<script src="js/tension.js"></script>
+<script src="js/version.js"></script>
+<script src="js/fingerprint.js"></script>
+<script src="js/afk.js"></script>
+<script src="js/updater.js"></script>
+<script src="js/legal.js"></script>
+<script src="js/story.js"></script>
+<script src="js/net.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/music.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/mall.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/ops.js"></script>
+<script src="js/phone.js"></script>
+<script src="js/wire.js"></script>
+<script src="js/camgrid.js"></script>
+<script src="js/events.js"></script>
+<script src="js/campaign.js"></script>
+<script src="js/people.js"></script>
+<script src="js/games.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/ui3.js"></script>
+<script src="js/ui4.js"></script>
+<script src="js/peopleui.js"></script>
+<script src="js/uiops.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/onboard.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/game.js"></script>
+<script src="js/term.js"></script>
+<script src="js/main.js"></script>
+<script src="js/rook.js"></script>
+<script src="js/shell.js"></script>
+<!-- ============ v6 SHELL ============ -->
+<div id="shell" class="hidden" role="dialog" aria-label="main menu">
+  <div id="sh-body"></div>
+</div>
+
+<!-- ============ v6 GAME LAYER ============ -->
+<div id="game-layer" class="hidden" role="dialog" aria-label="minigame"></div>
+
+</body>
+</html>
