@@ -2,8 +2,8 @@
 
 **A night shift with ghosts in it.** GHOSTLINE is a story-driven, terminal-style cyber-noir game about surveillance, trust, and the people caught between a street crew and the bureau watching them.
 
-- **Play in browser:** [Open the deck](https://lastlie56-lgtm.github.io/Tripwires/game/)
-- **Android release:** [GHOSTLINE v6.4](https://github.com/lastlie56-lgtm/Tripwires/releases/tag/v6.4)
+- **Browser edition:** [`game/`](game/) — static and playable when served locally; the landing page and game route are ready for Pages.
+- **Android APK:** [Download the official v6.4 build](https://drive.google.com/file/d/1C7y7IKRvDJdhD4Pe_dw11VWXfVMNO8fv/view?usp=drivesdk); see the [GitHub release notes](https://github.com/lastlie56-lgtm/Tripwires/releases/tag/v6.4).
 - **Support:** [ghostlinehr@gmail.com](mailto:ghostlinehr@gmail.com)
 
 Free to play, no account, no ads, no in-app purchases. The Android game works offline; its signed update check is optional and can be disabled in the game settings. GHOSTLINE is fiction, not a real-world security tool.
@@ -36,7 +36,7 @@ Then open `http://localhost:4173/` for the landing page or `http://localhost:417
 
 ## Publishing
 
-GitHub Pages deploys the repository root on pushes to `main` and the current Arena work branch. The site is plain HTML, CSS, and JavaScript. The browser game is served from `/game/`, with its own manifest and first-party assets.
+The Pages workflow is configured for pushes to `main` and the current Arena work branch. The initial Pages enablement was blocked because the GitHub connection cannot create a Pages site; after repository Pages permission is restored, select **GitHub Actions** as the Pages source and the site will deploy from the root, with the game at `/game/`. Until then, use the local preview command above. The site is plain HTML, CSS, and JavaScript.
 
 ## Rights
 
