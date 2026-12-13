@@ -3,7 +3,7 @@
 **A night shift with ghosts in it.** GHOSTLINE is a story-driven, terminal-style cyber-noir game about surveillance, trust, and the people caught between a street crew and the bureau watching them.
 
 - **Browser edition:** [`game/`](game/) — static and playable when served locally; the landing page and game route are ready for Pages.
-- **Android APK:** [Download the official v6.4 build](https://drive.google.com/file/d/1C7y7IKRvDJdhD4Pe_dw11VWXfVMNO8fv/view?usp=drivesdk); see the [GitHub release notes](https://github.com/lastlie56-lgtm/Tripwires/releases/tag/v6.4).
+- **Android APK:** [Download the official v6.4 build](https://github.com/lastlie56-lgtm/Tripwires/releases/download/v6.4/GHOSTLINE-v6.4.apk); see the [GitHub release notes](https://github.com/lastlie56-lgtm/Tripwires/releases/tag/v6.4).
 - **Support:** [ghostlinehr@gmail.com](mailto:ghostlinehr@gmail.com)
 
 Free to play, no account, no ads, no in-app purchases. The Android game works offline; its signed update check is optional and can be disabled in the game settings. GHOSTLINE is fiction, not a real-world security tool.

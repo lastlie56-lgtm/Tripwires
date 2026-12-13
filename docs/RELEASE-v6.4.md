@@ -17,7 +17,7 @@ GHOSTLINE is a fictional, terminal-driven cyber-noir story game. Take over a dea
 
 ## Android install
 
-Download the official `GHOSTLINE-v6.4.apk` from [Google Drive](https://drive.google.com/file/d/1C7y7IKRvDJdhD4Pe_dw11VWXfVMNO8fv/view?usp=drivesdk), then follow the [install and verification guide](INSTALL-GHOSTLINE-v6.4.md). The APK is 79,219,146 bytes and requires Android 7.0 (API 24) or newer.
+Download the official `GHOSTLINE-v6.4.apk` from the [v6.4 GitHub Release](https://github.com/lastlie56-lgtm/Tripwires/releases/download/v6.4/GHOSTLINE-v6.4.apk), then follow the [install and verification guide](INSTALL-GHOSTLINE-v6.4.md). The APK is 79,219,146 bytes and requires Android 7.0 (API 24) or newer.
 
 **SHA-256:** `ff27e20229ca63ef24001f6c31f10f1b3149506d7adc05f0b514d63d5e4aa269`
 
