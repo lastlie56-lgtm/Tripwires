@@ -1,0 +1,7 @@
+# Release binaries and temporary Drive downloads; distribute binaries via GitHub Releases.
+/release-assets/
+/google_drive/
+*.apk
+*.aab
+*.zip
+.DS_Store

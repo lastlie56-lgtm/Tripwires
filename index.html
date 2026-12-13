@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07100d">
+  <meta name="description" content="GHOSTLINE is a free, offline-first cyber-noir story game. Inherit a dead hacker's deck and finish her last job.">
+  <meta property="og:title" content="GHOSTLINE — a night shift with ghosts in it">
+  <meta property="og:description" content="A two-sided cyber-noir story. The city is listening. Choose your side.">
+  <meta property="og:image" content="assets/ghostline-hero.jpg">
+  <meta name="color-scheme" content="dark">
+  <title>GHOSTLINE — a night shift with ghosts in it</title>
+  <link rel="icon" href="game/icons/favicon-64.png" type="image/png">
+  <link rel="preload" href="assets/ghostline-hero.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="GHOSTLINE home">
+        <span class="brand-sigil" aria-hidden="true">◈</span>
+        <span>GHOSTLINE</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#briefing">THE BRIEFING</a>
+        <a href="#sides">CHOOSE A SIDE</a>
+        <a href="#access">ACCESS</a>
+      </nav>
+      <a class="nav-cta" href="game/">PLAY NOW <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span>
+      </button>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#briefing">THE BRIEFING</a>
+      <a href="#sides">CHOOSE A SIDE</a>
+      <a href="#access">ACCESS</a>
+    </nav>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="eyebrow"><span class="live-dot"></span> FIELD TRANSMISSION <span class="eyebrow-divider">/</span> BUILD 6.4</div>
+          <p class="hero-kicker">A NIGHT SHIFT WITH GHOSTS IN IT</p>
+          <h1 id="hero-title">THE CITY<br>IS <em>LISTENING.</em></h1>
+          <p class="hero-copy">Take over a dead hacker’s deck. Pull on the threads. Decide who gets to see the truth when the whole district is watching.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="game/"><span>ENTER THE DECK</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#briefing">READ THE BRIEFING <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-meta">
+            <span><b>01</b> TWO SIDES OF ONE NIGHT</span>
+            <span><b>02</b> PLAY FREE · NO ACCOUNT</span>
+            <span><b>03</b> OFFLINE-FIRST</span>
+          </div>
+        </div>
+        <div class="hero-stamp" aria-hidden="true"><span>THE OPEN</span><b>DIRECTORY</b><i>EST. 2026 · NIGHT SHIFT 06</i></div>
+        <div class="scroll-cue" aria-hidden="true"><span></span> SCROLL TO DECLASSIFY</div>
+      </section>
+
+      <div class="ticker" aria-label="Game details">
+        <div class="ticker-track" aria-hidden="true">
+          <span>NO SAFE CHANNEL</span><i>✳</i><span>THE OPEN DIRECTORY</span><i>✳</i><span>EVERY SIGNAL LEAVES A TRACE</span><i>✳</i><span>NO SAFE CHANNEL</span><i>✳</i><span>THE OPEN DIRECTORY</span><i>✳</i><span>EVERY SIGNAL LEAVES A TRACE</span><i>✳</i>
+        </div>
+      </div>
+
+      <section class="briefing section-pad" id="briefing" aria-labelledby="briefing-title">
+        <div class="section-index"><span>01 / BRIEFING</span><span class="index-line"></span><span>INTEL LEVEL: PUBLIC</span></div>
+        <div class="briefing-layout">
+          <div class="briefing-heading reveal">
+            <p class="section-kicker">A city made of signals.</p>
+            <h2 id="briefing-title">Somebody left<br>the line <em>open.</em></h2>
+          </div>
+          <div class="briefing-copy reveal">
+            <p class="lead">The old operator is gone. Their deck still works. Their last job is still waiting.</p>
+            <p>GHOSTLINE is a story-driven, terminal-style game about surveillance, trust and the people caught between a street crew and the bureau watching them. Read the network. Work the cases. Find out what the city is hiding.</p>
+            <a class="text-link" href="game/">OPEN THE GAME <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="signal-cards">
+          <article class="signal-card reveal">
+            <div class="card-top"><span>01—A</span><span class="card-glyph" aria-hidden="true">⌁</span></div>
+            <h3>THE DECK</h3>
+            <p>Slip into the city’s quiet channels. Trace a signal, work a job, and decide what the crew does with what they find.</p>
+            <span class="card-code">ROUTE: UNKNOWN</span>
+          </article>
+          <article class="signal-card signal-card-accent reveal">
+            <div class="card-top"><span>01—B</span><span class="card-glyph" aria-hidden="true">▧</span></div>
+            <h3>THE BUREAU</h3>
+            <p>Take the other side of the same night. Inspect the relays, contain the breach, and question the story you were told.</p>
+            <span class="card-code">ROUTE: REDACTED</span>
+          </article>
+          <article class="signal-card reveal">
+            <div class="card-top"><span>01—C</span><span class="card-glyph" aria-hidden="true">⌘</span></div>
+            <h3>THE SIGNAL</h3>
+            <p>Type commands, read the feed, make choices. A tactile command deck wrapped in a moody, glitching retro interface.</p>
+            <span class="card-code">CARRIER: LIVE</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="sides section-pad" id="sides" aria-labelledby="sides-title">
+        <div class="sides-art" aria-hidden="true"></div>
+        <div class="sides-content reveal">
+          <div class="section-index"><span>02 / PERSPECTIVE</span><span class="index-line"></span><span>DUAL CAMPAIGN</span></div>
+          <p class="section-kicker">Two ends of the same wire.</p>
+          <h2 id="sides-title">WHOSE SIDE<br>OF THE <em>SCREEN?</em></h2>
+          <p>Choose the deck or the district bureau. Each campaign opens a different view of the same night—different tools, different pressure, and a truth that only comes into focus when you know both sides.</p>
+          <a class="button button-outline" href="game/"><span>CHOOSE YOUR SIDE</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+          <div class="side-legend"><span><i class="legend-green"></i> ATTACKER / THE DECK</span><span><i class="legend-amber"></i> CATCHER / THE BUREAU</span></div>
+        </div>
+      </section>
+
+      <section class="access section-pad" id="access" aria-labelledby="access-title">
+        <div class="section-index"><span>03 / ACCESS</span><span class="index-line"></span><span>NO SIGNAL REQUIRED</span></div>
+        <div class="access-heading reveal">
+          <p class="section-kicker">No account. No ads. No noise.</p>
+          <h2 id="access-title">THE NIGHT<br>IS <em>YOURS.</em></h2>
+          <p>Start in your browser, or take the Android build with you. GHOSTLINE is free and built to play offline. The optional update check can be switched off in the game.</p>
+        </div>
+        <div class="access-options">
+          <article class="access-card access-web reveal">
+            <div class="access-card-top"><span>01 / INSTANT ACCESS</span><span class="access-icon" aria-hidden="true">⌨</span></div>
+            <h3>PLAY IN BROWSER</h3>
+            <p>Open the deck right here. Best on desktop or landscape mobile. Progress saves on this device.</p>
+            <a class="button button-primary" href="game/"><span>LAUNCH GHOSTLINE</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+            <span class="access-foot">WEB EDITION · CONTENT BUILD 56</span>
+          </article>
+          <article class="access-card access-android reveal">
+            <div class="access-card-top"><span>02 / TAKE IT WITH YOU</span><span class="access-icon" aria-hidden="true">▣</span></div>
+            <h3>ANDROID APP</h3>
+            <p>Version 6.4 · Android 7.0+ · 79.2 MB. Install the official APK, then verify its SHA-256 before opening.</p>
+            <a class="button button-quiet download-button" href="https://github.com/lastlie56-lgtm/Tripwires/releases/download/v6.4/GHOSTLINE-v6.4.apk"><span>DOWNLOAD APK</span><span class="button-arrow" aria-hidden="true">↓</span></a>
+            <div class="hash-box"><span>SHA-256</span><code>ff27e20229ca63ef24001f6c31f10f1b3149506d7adc05f0b514d63d5e4aa269</code></div>
+            <a class="install-link" href="https://github.com/lastlie56-lgtm/Tripwires/releases/tag/v6.4">INSTALL NOTES &amp; RELEASE DETAILS <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <p class="safety-note"><span aria-hidden="true">◉</span> GHOSTLINE is fiction. The in-game systems are not real services or security tools. The Android release is not distributed through the Play Store; only install it if you trust this source.</p>
+      </section>
+
+      <section class="final-transmission" aria-labelledby="final-title">
+        <div class="final-noise" aria-hidden="true"></div>
+        <p class="section-kicker">TRANSMISSION ENDING</p>
+        <h2 id="final-title">THE LINE IS<br><em>YOURS.</em></h2>
+        <a class="button button-primary" href="game/"><span>ENTER THE DECK</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+        <span class="final-frequency" aria-hidden="true">···— —··· &nbsp; 01000111 01001100</span>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#top"><span class="brand-sigil" aria-hidden="true">◈</span><span>GHOSTLINE</span></a>
+      <div class="footer-links">
+        <a href="game/legal/privacy.html">PRIVACY</a>
+        <a href="game/legal/terms.html">TERMS</a>
+        <a href="game/legal/copyright.html">COPYRIGHT</a>
+        <a href="game/legal/licenses.html">LICENCES</a>
+        <a href="https://github.com/lastlie56-lgtm/Tripwires">SOURCE REPOSITORY ↗</a>
+      </div>
+      <div class="footer-bottom"><span>© 2026 GHOSTLINE. ALL RIGHTS RESERVED.</span><span>BUILT FOR THE QUIET HOURS <i>✳</i> FREE · OFFLINE-FIRST</span></div>
+    </footer>
+  </div>
+</body>
+</html>
