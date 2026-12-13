@@ -18,7 +18,7 @@ The browser game runs as a static site; no build step, account, or third-party r
 
 ## Android v6.4
 
-The official release APK is attached to the [v6.4 GitHub Release](https://github.com/lastlie56-lgtm/Tripwires/releases/tag/v6.4). It is 79,219,146 bytes and targets Android 7.0 or newer.
+The official APK is hosted on [Google Drive](https://drive.google.com/file/d/1C7y7IKRvDJdhD4Pe_dw11VWXfVMNO8fv/view?usp=drivesdk); the [v6.4 GitHub release notes](https://github.com/lastlie56-lgtm/Tripwires/releases/tag/v6.4) document this build. It is 79,219,146 bytes and targets Android 7.0 or newer.
 
 **SHA-256:** `ff27e20229ca63ef24001f6c31f10f1b3149506d7adc05f0b514d63d5e4aa269`
 

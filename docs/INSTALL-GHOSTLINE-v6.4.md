@@ -6,7 +6,7 @@
 
 ## Download the official APK
 
-Use the APK attached to the [GHOSTLINE v6.4 GitHub Release](https://github.com/lastlie56-lgtm/Tripwires/releases/tag/v6.4). The game is designed to play offline; the optional signed update check can be disabled in Options.
+Download the official APK from [Google Drive](https://drive.google.com/file/d/1C7y7IKRvDJdhD4Pe_dw11VWXfVMNO8fv/view?usp=drivesdk). The GitHub [v6.4 release notes](https://github.com/lastlie56-lgtm/Tripwires/releases/tag/v6.4) record this build. The game is designed to play offline; the optional signed update check can be disabled in Options.
 
 ## Verify before installing
 
